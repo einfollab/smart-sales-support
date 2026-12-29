@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}
+{% block title %}영업일지 상세{% endblock %}
+{% block tools %}{{ ui.badge(d["상태명"], "JD-01") }}{% endblock %}
+{% block body %}
+<section class="card"><div class="head"><h2>일지 내용</h2><div class="actions">
+{% if can.delete %}{{ ui.action(url_for("journal.act", journal_id=journal_id, action="delete"), "삭제", "JD-14", danger=True) }}{% endif %}
+</div></div>
+{{ ui.summary([("작성자", d["S_EMP_NM"]), ("고객사", d["S_CUST_NM"]), ("작성일시", d["D_INST_DT"][:16])]) }}
+{{ ui.user_text("제목", d["S_TITLE"], "JD-03", "(제목 없음)") }}{{ ui.user_text("내용", d["S_BUSI_REPT"], "JD-04") }}</section>
+{% if can.edit %}{% set v = form if editing else {"title": d["S_TITLE"], "content": d["S_BUSI_REPT"]} %}
+<details{% if editing %} open{% endif %}><summary>일지 수정하기</summary>
+<form method="post" action="{{ url_for('journal.act', journal_id=journal_id, action='edit') }}" novalidate>{{ ui.csrf_field() }}
+{{ ui.field("제목 (선택)", "title", "JD-11", v.title, 200) }}
+{{ ui.long_field("내용 (필수)", "content", "JD-12", v.content, 4000, True) }}
+<button class="primary" data-item="JD-13">저장</button></form></details>{% endif %}
+{% endblock %}
