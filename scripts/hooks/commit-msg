@@ -1,0 +1,15 @@
+#!/bin/sh
+# 테스트 보호 규칙 (섹션 12): tests/ 및 e2e/ 아래 파일이 바뀐 커밋은 첫 줄에 [TEST] 가 있어야 한다.
+# 켜기: cp scripts/hooks/commit-msg .git/hooks/   (macOS·Linux에서 실행되지 않으면 chmod +x .git/hooks/commit-msg)
+# core.hooksPath 로 켜지 않는다. 그러면 .git/hooks 의 다른 훅(main 보호)이 꺼진다.
+# 주의: git commit --no-verify 로 건너뛸 수 있다. 커밋한 뒤에도 사람이 바뀐 내용을 확인한다.
+changed=$(git diff --cached --name-only -- tests/ e2e/)
+if [ -n "$changed" ]; then
+  if ! head -n 1 "$1" | grep -q '\[TEST\]'; then
+    echo "[거부] tests/ 또는 e2e/ 파일이 바뀌었습니다:" >&2
+    echo "$changed" | sed 's/^/  /' >&2
+    echo "테스트 변경은 사람이 확인한 뒤 '[TEST] ...' 메시지로 따로 커밋합니다." >&2
+    exit 1
+  fi
+fi
+exit 0

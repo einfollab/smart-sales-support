@@ -1,0 +1,5 @@
+# 산출물 문서를 만들 때만 설치합니다 (섹션 18). 화면 그림을 새로 만들려면 requirements-e2e.txt 도 설치합니다.
+-r requirements.txt
+python-docx==1.2.0
+openpyxl==3.1.5
+pillow==13.0.0
