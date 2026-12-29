@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}
+{% block title %}로그인{% endblock %}
+{% block body %}<section class="card"><form method="post">{{ ui.csrf_field() }}
+<label for="emp_no">사번</label><input id="emp_no" name="emp_no" data-item="LG-01" autocomplete="username" value="{{ emp_no }}" required autofocus>
+<label for="password">비밀번호</label><input id="password" name="password" type="password" data-item="LG-02" autocomplete="current-password" required>
+<button class="primary" data-item="LG-03">로그인</button></form>
+<p class="note">교육용 화면입니다. 비밀번호는 모두 1234입니다.</p></section>{% endblock %}
