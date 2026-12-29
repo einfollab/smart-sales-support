@@ -1,0 +1,14 @@
+"""로그인 화면 테스트."""
+from tests.web import 화면
+
+
+def test_로그인_화면에서_사번과_비밀번호를_확인한다(db_path):
+    w = 화면().연다("/login").누른다("LG-03", emp_no="E0001", password="0000")
+    assert w.오류 == ["사번 또는 비밀번호가 맞지 않습니다."]
+    assert w.누른다("LG-03", password="1234").path == "/"
+
+
+def test_로그인하면_세션에_사용자가_남는다(db_path):
+    w = 화면("E0010")
+    assert w.path == "/" and "박팀장 (E0010, 팀장)" in w.html
+    assert "박팀장" in w.연다("/").html                # 다른 화면을 열어도 그대로
