@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}
+{% block title %}고객사 등록{% endblock %}
+{% block body %}<section class="card"><form method="post" novalidate>{{ ui.csrf_field() }}<div class="fields">
+<div>{{ ui.field("고객사명 (필수)", "name", "CN-01", form.name, limit.NAME_MAX, True) }}</div>
+<div>{{ ui.field("사업자등록번호 (필수, 숫자 10자리)", "biz_no", "CN-02", form.biz_no, 12, True) }}</div>
+<div>{{ ui.field("업종 (선택, 고르거나 직접 입력)", "area", "CN-03", form.area, limit.AREA_MAX, choices=areas) }}</div>
+<div>{{ ui.field("주소 (선택)", "addr", "CN-04", form.addr, limit.ADDR_MAX) }}</div></div>
+<div class="actions"><button class="primary" data-item="CN-05">고객사 등록</button></div></form></section>{% endblock %}

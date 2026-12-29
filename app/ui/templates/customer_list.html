@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}
+{% block title %}고객사 관리{% endblock %}
+{% block tools %}{% if manager %}<a class="button primary" href="{{ url_for('customer.new') }}" data-item="CL-01">고객사 등록</a>{% endif %}{% endblock %}
+{% block body %}<section class="card"><div class="bar"><p>총 {{ rows|length }}곳</p>
+<form class="search" method="get"><div><label for="active">사용 여부</label><select id="active" name="active" data-item="CL-03">
+{% for value, name in [("", "전체"), ("Y", "사용 중"), ("N", "사용 중지")] %}<option value="{{ value }}"{% if active == value %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+<div>{{ ui.field("고객사명 (일부)", "q", "CL-02", q) }}</div><button data-item="CL-04">찾기</button></form></div>
+{% if rows %}{{ ui.table(rows, "CL-05", "customer.detail", "cust_id") }}
+{% else %}{{ ui.notice("조건에 맞는 고객사가 없습니다.", item="CL-06") }}{% endif %}</section>{% endblock %}
