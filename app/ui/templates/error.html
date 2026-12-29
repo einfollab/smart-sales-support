@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}
+{% block title %}안내{% endblock %}
+{% block body %}{% if info %}{{ ui.notice(info) }}{% endif %}{% endblock %}
