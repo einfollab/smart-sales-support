@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}
+{% block title %}영업일지 작성{% endblock %}
+{# novalidate: 빈칸 검사를 브라우저가 아니라 서비스가 한다. 그래야 승인본의 문구가 그대로 보인다 #}
+{% block body %}<section class="card"><form method="post" novalidate>{{ ui.csrf_field() }}<div class="fields">
+<div><label for="cust_id">고객사 (필수)</label>
+<select id="cust_id" name="cust_id" data-item="JN-01" required><option value="">고객사를 선택하십시오</option>
+{% for c in customers %}<option value="{{ c['고객사ID'] }}"{% if form.cust_id == c["고객사ID"] %} selected{% endif %}>{{ c["고객사명"] }}</option>{% endfor %}</select></div>
+<div>{{ ui.field("제목 (선택)", "title", "JN-02", form.title, 200) }}</div>
+<div class="wide">{{ ui.long_field("내용 (필수)", "content", "JN-03", form.content, 4000, True) }}</div></div>
+<div class="actions"><button class="primary" data-item="JN-04">저장</button></div></form></section>{% endblock %}
