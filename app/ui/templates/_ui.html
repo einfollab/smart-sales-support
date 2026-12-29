@@ -1,0 +1,63 @@
+{# 화면 공통 부품. 알림, 표, 상태를 화면마다 따로 만들지 않고 이 부품을 사용한다.
+   디자인은 static/style.css에 있다.
+   사용자가 입력한 글은 HTML로 해석하지 않고 그대로 표시한다. |safe 를 사용하지 않는다. #}
+
+{% macro notice(message, kind="info", item="") -%}
+<p class="notice{{ ' ' ~ kind if kind != 'info' }}" role="{{ 'alert' if kind == 'error' else 'status' }}"{% if item %} data-item="{{ item }}"{% endif %}>{{ message }}</p>
+{%- endmacro %}
+
+{% macro badge(name, item="") -%}
+<span class="badge {{ status_class(name) }}"{% if item %} data-item="{{ item }}"{% endif %}>{{ name }}</span>
+{%- endmacro %}
+
+{# 상태별 건수. 먼저 처리할 상태를 맨 앞에 표시한다 #}
+{% macro status_summary(rows, order) -%}
+<p class="status">{% for name, count in status_counts(rows, order) %}<span class="badge {{ status_class(name) }}">{{ name }} {{ count }}</span>{% endfor %}</p>
+{%- endmacro %}
+
+{# 목록 표. 행 순서는 서비스 결과를 따르고 다시 정렬하지 않는다. endpoint 를 넣으면 첫 열이 상세 화면 링크가 된다 #}
+{% macro table(rows, item, endpoint=None, id_name=None) -%}
+<div class="scroll"><table data-item="{{ item }}">
+<thead><tr>{% for k in rows[0] %}<th>{{ k }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in rows %}<tr>{% for k, v in r.items() %}<td>
+{%- if endpoint and loop.first %}<a href="{{ url_for(endpoint, **{id_name: v}) }}">{{ v }}</a>
+{%- elif k == "상태" %}{{ badge(v) }}
+{%- elif v is integer %}{{ "{:,}".format(v) }}
+{%- else %}{{ v }}{% endif -%}
+</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+{%- endmacro %}
+
+{# 이름과 값. 짧은 값은 <div class="info"> 안에 넣어 표처럼 보이게 하고 wide를 True로 준다 #}
+{% macro user_text(label, value, item="", empty="", wide=False) -%}
+<div class="name">{{ label }}</div><div class="usertext{{ ' wide' if wide }}"{% if item %} data-item="{{ item }}"{% endif %}>{{ value or empty }}</div>
+{%- endmacro %}
+
+{% macro summary(pairs, item="") -%}
+<dl class="info"{% if item %} data-item="{{ item }}"{% endif %}>{% for name, value in pairs %}<dt>{{ name }}</dt><dd{% if loop.last and loop.index is odd %} class="wide"{% endif %}>{{ value }}</dd>{% endfor %}</dl>
+{%- endmacro %}
+
+{# 메뉴 하나. 지금 열린 화면이면 표시한다 #}
+{% macro menu(endpoint, name, icon) -%}
+<a class="icon-{{ icon }}" href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ name }}</a>
+{%- endmacro %}
+
+{% macro csrf_field() -%}<input type="hidden" name="csrf" value="{{ csrf }}">{%- endmacro %}
+
+{# 누르면 바로 처리하는 버튼 하나 #}
+{% macro action(url, name, item, primary=False, danger=False) -%}
+<form method="post" action="{{ url }}">{{ csrf_field() }}<button{% if primary %} class="primary"{% elif danger %} class="danger"{% endif %} data-item="{{ item }}">{{ name }}</button></form>
+{%- endmacro %}
+
+{# choices를 주면 눌러서 고르거나 직접 쓰는 입력란이 된다 #}
+{% macro field(label, name, item, value="", max=None, required=False, row="", choices=None) -%}
+{% set fid = name ~ "-" ~ item ~ row %}<label for="{{ fid }}">{{ label }}</label><input id="{{ fid }}" name="{{ name }}" data-item="{{ item }}" value="{{ value or '' }}"{% if max %} maxlength="{{ max }}"{% endif %}{% if required %} required{% endif %}{% if choices %} list="{{ fid }}-list"{% endif %}>
+{%- if choices %}<datalist id="{{ fid }}-list">{% for c in choices %}<option value="{{ c }}"></option>{% endfor %}</datalist>{% endif %}
+{%- endmacro %}
+
+{% macro long_field(label, name, item, value="", max=None, required=False) -%}
+<label for="{{ name }}-{{ item }}">{{ label }}</label><textarea id="{{ name }}-{{ item }}" name="{{ name }}" data-item="{{ item }}"{% if max %} maxlength="{{ max }}"{% endif %}{% if required %} required{% endif %}>{{ value or "" }}</textarea>
+{%- endmacro %}
+
+{% macro history(rows, item, title="결재 이력") -%}
+<section class="card"><h2>{{ title }}</h2>{% if rows %}{{ table(rows, item) }}{% else %}<p class="note">이력이 없습니다.</p>{% endif %}</section>
+{%- endmacro %}

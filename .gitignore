@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.db
+data/*.db-journal
+.env
+.playwright-mcp/
+test-results/
+# 내 PC에서만 쓰는 AI 도구 설정
+.claude/settings.local.json
+.DS_Store
+# 개인 메모 (커밋하지 않으므로 브랜치를 바꿔도 남아 있다)
+docs/memo-*.md
