@@ -1,0 +1,19 @@
+{% import "_ui.html" as ui with context %}<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} · 스마트영업지원시스템</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+{% if user %}<header><b>스마트영업지원시스템</b><span class="user">{{ user.name }} ({{ user.emp_no }}{{ ", 팀장" if user.is_leader }})</span>
+<form method="post" action="{{ url_for('login.logout') }}">{{ ui.csrf_field() }}<button>로그아웃</button></form>
+<nav aria-label="메뉴">{{ ui.menu("journal.index", "내 영업일지", "document") }}
+{{ ui.menu("journal.new", "영업일지 작성", "edit") }}
+{# 메뉴를 숨겨도 권한은 서비스가 검사한다. 결재 대기 목록에는 내가 결재자인 일지만 나온다 #}
+{% if user.is_leader %}{{ ui.menu("sign.index", "결재 대기", "check") }}{% endif %}
+{{ ui.menu("notice.index", "공지사항", "notice") }}{{ ui.menu("schedule.index", "내 일정", "clock") }}
+{{ ui.menu("customer.index", "고객사 관리", "building") }}
+</nav></header>{% endif %}
+<main{% if not user %} class="narrow"{% endif %}><div class="head"><h1>{{ self.title() }}</h1>{% block tools %}{% endblock %}</div>
+{% for m in get_flashed_messages() %}{{ ui.notice(m, "ok") }}{% endfor %}
+{% if error %}{{ ui.notice(error, "error") }}{% endif %}
+{% block body %}{% endblock %}
+</main></body></html>
