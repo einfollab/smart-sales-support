@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}
+{% block title %}내 영업일지{% endblock %}
+{% block tools %}<a class="button primary" href="{{ url_for('journal.new') }}" data-item="JL-01">영업일지 작성</a>{% endblock %}
+{% block body %}<section class="card">{% if rows %}<div class="bar"><p>총 {{ rows|length }}건</p>{{ ui.status_summary(rows, order) }}</div>{{ ui.table(rows, "JL-02", "journal.detail", "journal_id") }}
+{% else %}{{ ui.notice("작성한 영업일지가 없습니다.", item="JL-03") }}{% endif %}</section>
+{% endblock %}
