@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% import "_ui.html" as ui with context %}
+{% block title %}결재 대기{% endblock %}
+{% block body %}<p class="note">내가 결재자로 지정된 건입니다. 상신한 지 오래된 것부터 표시합니다.</p>
+<section class="card"><h2>영업일지 ({{ journals|length }})</h2>
+{% if journals %}{{ ui.table(journals, "SI-01", "journal.detail", "journal_id") }}{% else %}{{ ui.notice("결재할 일지가 없습니다.", item="SI-02") }}{% endif %}</section>
+{% endblock %}

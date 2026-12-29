@@ -1,0 +1,701 @@
+{
+ "지문": "a3dc075d23d0ea96",
+ "화면": {
+  "LG": [
+   {
+    "그림": "LG-1.png",
+    "설명": "처음 화면",
+    "항목": [
+     {
+      "no": 1,
+      "id": "LG-01",
+      "tag": "input",
+      "type": "",
+      "required": true,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 2,
+      "id": "LG-02",
+      "tag": "input",
+      "type": "password",
+      "required": true,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 3,
+      "id": "LG-03",
+      "tag": "button",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     }
+    ]
+   }
+  ],
+  "JL": [
+   {
+    "그림": "JL-1.png",
+    "설명": "목록이 있을 때 (김영업)",
+    "항목": [
+     {
+      "no": 1,
+      "id": "JL-01",
+      "tag": "a",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 2,
+      "id": "JL-02",
+      "tag": "table",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     }
+    ]
+   },
+   {
+    "그림": "JL-2.png",
+    "설명": "일지가 없을 때 (이영업)",
+    "항목": [
+     {
+      "no": 1,
+      "id": "JL-01",
+      "tag": "a",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 3,
+      "id": "JL-03",
+      "tag": "p",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     }
+    ]
+   },
+   {
+    "그림": "JL-3.png",
+    "설명": "본부장이 볼 때 (정본부장)",
+    "항목": [
+     {
+      "no": 1,
+      "id": "JL-01",
+      "tag": "a",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 3,
+      "id": "JL-03",
+      "tag": "p",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 4,
+      "id": "JL-04",
+      "tag": "table",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     }
+    ]
+   }
+  ],
+  "JN": [
+   {
+    "그림": "JN-1.png",
+    "설명": "입력 화면 (김영업)",
+    "항목": [
+     {
+      "no": 1,
+      "id": "JN-01",
+      "tag": "select",
+      "type": "",
+      "required": true,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 2,
+      "id": "JN-02",
+      "tag": "input",
+      "type": "",
+      "required": false,
+      "max": "200",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 3,
+      "id": "JN-03",
+      "tag": "textarea",
+      "type": "",
+      "required": true,
+      "max": "4000",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 4,
+      "id": "JN-04",
+      "tag": "button",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     }
+    ]
+   }
+  ],
+  "JD": [
+   {
+    "그림": "JD-1.png",
+    "설명": "반려 상태를 작성자가 볼 때 (김영업)",
+    "항목": [
+     {
+      "no": 1,
+      "id": "JD-01",
+      "tag": "span",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 2,
+      "id": "JD-02",
+      "tag": "div",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 3,
+      "id": "JD-05",
+      "tag": "button",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 4,
+      "id": "JD-03",
+      "tag": "div",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 5,
+      "id": "JD-04",
+      "tag": "div",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 6,
+      "id": "JD-11",
+      "tag": "input",
+      "type": "",
+      "required": false,
+      "max": "200",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 7,
+      "id": "JD-12",
+      "tag": "textarea",
+      "type": "",
+      "required": true,
+      "max": "4000",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 8,
+      "id": "JD-13",
+      "tag": "button",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 9,
+      "id": "JD-10",
+      "tag": "table",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     }
+    ]
+   },
+   {
+    "그림": "JD-2.png",
+    "설명": "상신 상태를 결재자가 볼 때 (박팀장)",
+    "항목": [
+     {
+      "no": 1,
+      "id": "JD-01",
+      "tag": "span",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 10,
+      "id": "JD-07",
+      "tag": "button",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 4,
+      "id": "JD-03",
+      "tag": "div",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 5,
+      "id": "JD-04",
+      "tag": "div",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 11,
+      "id": "JD-08",
+      "tag": "textarea",
+      "type": "",
+      "required": true,
+      "max": "500",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 12,
+      "id": "JD-09",
+      "tag": "button",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 9,
+      "id": "JD-10",
+      "tag": "table",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     }
+    ]
+   },
+   {
+    "그림": "JD-3.png",
+    "설명": "상신 상태를 작성자가 볼 때 (김영업)",
+    "항목": [
+     {
+      "no": 1,
+      "id": "JD-01",
+      "tag": "span",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 13,
+      "id": "JD-06",
+      "tag": "button",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 4,
+      "id": "JD-03",
+      "tag": "div",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 5,
+      "id": "JD-04",
+      "tag": "div",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 9,
+      "id": "JD-10",
+      "tag": "table",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     }
+    ]
+   }
+  ],
+  "SI": [
+   {
+    "그림": "SI-1.png",
+    "설명": "결재할 건이 있을 때 (박팀장)",
+    "항목": [
+     {
+      "no": 1,
+      "id": "SI-01",
+      "tag": "table",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     }
+    ]
+   },
+   {
+    "그림": "SI-2.png",
+    "설명": "결재할 건이 없을 때 (최팀장)",
+    "항목": [
+     {
+      "no": 2,
+      "id": "SI-02",
+      "tag": "p",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     }
+    ]
+   }
+  ],
+  "CL": [
+   {
+    "그림": "CL-1.png",
+    "설명": "팀장이 볼 때 (박팀장)",
+    "항목": [
+     {
+      "no": 1,
+      "id": "CL-01",
+      "tag": "a",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 2,
+      "id": "CL-03",
+      "tag": "select",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 3,
+      "id": "CL-02",
+      "tag": "input",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 4,
+      "id": "CL-04",
+      "tag": "button",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 5,
+      "id": "CL-05",
+      "tag": "table",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     }
+    ]
+   },
+   {
+    "그림": "CL-2.png",
+    "설명": "찾는 고객사가 없을 때 (김영업)",
+    "항목": [
+     {
+      "no": 2,
+      "id": "CL-03",
+      "tag": "select",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 3,
+      "id": "CL-02",
+      "tag": "input",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 4,
+      "id": "CL-04",
+      "tag": "button",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 6,
+      "id": "CL-06",
+      "tag": "p",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     }
+    ]
+   }
+  ],
+  "CN": [
+   {
+    "그림": "CN-1.png",
+    "설명": "팀장이 볼 때 (박팀장)",
+    "항목": [
+     {
+      "no": 1,
+      "id": "CN-01",
+      "tag": "input",
+      "type": "",
+      "required": true,
+      "max": "100",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 2,
+      "id": "CN-02",
+      "tag": "input",
+      "type": "",
+      "required": true,
+      "max": "12",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 3,
+      "id": "CN-03",
+      "tag": "input",
+      "type": "",
+      "required": false,
+      "max": "50",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 4,
+      "id": "CN-04",
+      "tag": "input",
+      "type": "",
+      "required": false,
+      "max": "200",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 5,
+      "id": "CN-05",
+      "tag": "button",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     }
+    ]
+   }
+  ],
+  "CD": [
+   {
+    "그림": "CD-1.png",
+    "설명": "사원이 볼 때 (김영업)",
+    "항목": [
+     {
+      "no": 1,
+      "id": "CD-01",
+      "tag": "div",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 2,
+      "id": "CD-02",
+      "tag": "div",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 3,
+      "id": "CD-03",
+      "tag": "div",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     }
+    ]
+   },
+   {
+    "그림": "CD-2.png",
+    "설명": "팀장: 고객사 정보 수정하기를 펼쳤을 때",
+    "항목": [
+     {
+      "no": 4,
+      "id": "CE-01",
+      "tag": "input",
+      "type": "",
+      "required": true,
+      "max": "100",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 5,
+      "id": "CE-02",
+      "tag": "input",
+      "type": "",
+      "required": false,
+      "max": "50",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 6,
+      "id": "CE-03",
+      "tag": "input",
+      "type": "",
+      "required": false,
+      "max": "200",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 7,
+      "id": "CE-04",
+      "tag": "fieldset",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     },
+     {
+      "no": 8,
+      "id": "CE-05",
+      "tag": "button",
+      "type": "",
+      "required": false,
+      "max": "",
+      "min": "",
+      "top": ""
+     }
+    ]
+   }
+  ]
+ }
+}
